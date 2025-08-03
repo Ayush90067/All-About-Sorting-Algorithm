@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insertion Sort Visualization</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      background-color: #3498db;
+      color: white;
+      padding: 20px 0;
+      margin: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .bar-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 300px;
+      margin: 30px auto 10px;
+      width: 90%;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    .bar {
+      width: 20px;
+      margin: 0 2px;
+      background-color: #3498db;
+      transition: all 0.3s ease;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .controls {
+      margin: 20px auto;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 80px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s;
+    }
+
+    .controls button:hover {
+      background-color: #2c80b4;
+    }
+
+    canvas {
+      max-width: 90%;
+      margin: 40px auto 0;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    .complexity {
+      background-color: white;
+      margin: 40px auto;
+      padding: 20px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    .complexity h2 {
+      color: #333;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .complexity p {
+      font-size: 16px;
+      margin: 8px 0;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Insertion Sort Visualization</h1>
+
+  <div class="controls">
+    <input type="number" id="sizeInput" placeholder="Array Size" min="5" max="100"  />
+    <button onclick="generateBars()">Generate Bars</button>
+    <button onclick="insertionSort()">Start Insertion Sort</button>
+  </div>
+
+  <div class="bar-container" id="barContainer"></div>
+
+  <canvas id="complexityChart" height="300"></canvas>
+
+  <div class="complexity">
+    <h2>Time and Space Complexity</h2>
+    <p><strong>Worst Case Time Complexity:</strong> O(n²)</p>
+    <p><strong>Average Case Time Complexity:</strong> O(n²)</p>
+    <p><strong>Best Case Time Complexity:</strong> O(n) – when the array is already sorted</p>
+    <p><strong>Space Complexity:</strong> O(1) – In-place sorting</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const container = document.getElementById('barContainer');
+    const sizeInput = document.getElementById('sizeInput');
+    let bars = [];
+
+    function generateBars() {
+      const size = parseInt(sizeInput.value);
+      if (isNaN(size) || size < 5 || size > 100) {
+        alert("Please enter a valid size between 5 and 100.");
+        return;
+      }
+
+      container.innerHTML = '';
+      bars = [];
+
+      for (let i = 0; i < size; i++) {
+        const value = Math.floor(Math.random() * 100) + 10;
+        const bar = document.createElement('div');
+        bar.classList.add('bar');
+        bar.style.height = `${value * 2}px`;
+        bar.style.width = `${Math.floor(700 / size)}px`;
+        bars.push({ value, element: bar });
+        container.appendChild(bar);
+      }
+    }
+
+    async function insertionSort() {
+      const n = bars.length;
+      for (let i = 1; i < n; i++) {
+        let j = i;
+        while (j > 0 && bars[j - 1].value > bars[j].value) {
+          bars[j].element.style.backgroundColor = 'orange';
+          bars[j - 1].element.style.backgroundColor = 'orange';
+
+          await new Promise(res => setTimeout(res, 60));
+
+          [bars[j], bars[j - 1]] = [bars[j - 1], bars[j]];
+          container.innerHTML = '';
+          bars.forEach(bar => container.appendChild(bar.element));
+
+          bars[j].element.style.backgroundColor = '#3498db';
+          bars[j - 1].element.style.backgroundColor = '#3498db';
+
+          j--;
+        }
+        bars[i].element.style.backgroundColor = 'green';
+      }
+      bars[0].element.style.backgroundColor = 'green';
+    }
+
+    // Chart plotting
+    const ctx = document.getElementById('complexityChart').getContext('2d');
+    const nValues = [10, 20, 30, 40, 50, 60, 70];
+    const testOps = nValues.map(n => n * n + Math.random() * 50); // simulated noise
+
+    new Chart(ctx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Test Points',
+            data: nValues.map((x, i) => ({ x, y: testOps[i] })),
+            backgroundColor: '#3498db',
+            showLine: false,
+            pointRadius: 6
+          },
+          {
+            label: 'O(n²) Curve',
+            data: nValues.map(x => ({ x, y: x * x })),
+            borderColor: 'red',
+            borderDash: [4, 4],
+            fill: false,
+            pointRadius: 0,
+            type: 'line'
+          }
+        ]
+      },
+      options: {
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: 'Input Size (n)'
+            }
+          },
+          y: {
+            title: {
+              display: true,
+              text: 'Operations'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+
+    generateBars(); // auto-generate bars on load
+  </script>
+</body>
+</html>
+

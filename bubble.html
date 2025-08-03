@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bubble Sort Visualization</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      background-color: #095c42;
+      color: white;
+      padding: 20px 0;
+      margin: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .bar-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 300px;
+      margin: 30px auto 10px;
+      width: 90%;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    .bar {
+      width: 20px;
+      margin: 0 2px;
+      background-color: #3498db;
+      transition: all 0.3s ease;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .buttons {
+      margin: 20px;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #003d23;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #aea503;
+    }
+
+    .generate-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    #arraySize {
+      position: absolute;
+      top: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: none;
+      width: 160px;
+      background-color: white;
+      z-index: 10;
+    }
+
+    .generate-wrapper:hover #arraySize {
+      display: block;
+    }
+
+    canvas {
+      max-width: 90%;
+      margin: 40px auto 0;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    .complexity {
+      background-color: white;
+      margin: 40px auto;
+      padding: 20px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    .complexity h2 {
+      color: #333;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .complexity p {
+      font-size: 16px;
+      margin: 8px 0;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bubble Sort Visualization</h1>
+
+  <div class="bar-container" id="barContainer"></div>
+
+  <div class="buttons">
+    <div class="generate-wrapper">
+      <button onclick="generateBars()">Generate Bars</button>
+      <input type="number" id="arraySize" placeholder="Enter size (5-100)" min="5" max="100" />
+    </div>
+    <button onclick="bubbleSort()">Start Bubble Sort</button>
+  </div>
+
+  <canvas id="complexityChart" height="300"></canvas>
+
+  <div class="complexity">
+    <h2>Time and Space Complexity</h2>
+    <p><strong>Worst Case Time Complexity:</strong> O(n²)</p>
+    <p><strong>Average Case Time Complexity:</strong> O(n²)</p>
+    <p><strong>Best Case Time Complexity:</strong> O(n) – when the array is already sorted</p>
+    <p><strong>Space Complexity:</strong> O(1) – In-place sorting</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const container = document.getElementById('barContainer');
+    let bars = [];
+
+    function generateBars() {
+      const sizeInput = document.getElementById('arraySize');
+      let numBars = parseInt(sizeInput.value);
+
+      if (isNaN(numBars) || numBars < 5 || numBars > 100) {
+        numBars = 30; // Default
+      }
+
+      container.innerHTML = '';
+      bars = [];
+
+      for (let i = 0; i < numBars; i++) {
+        const value = Math.floor(Math.random() * 100) + 10;
+        const bar = document.createElement('div');
+        bar.classList.add('bar');
+        bar.style.height = `${value * 2}px`;
+        bars.push({ value, element: bar });
+        container.appendChild(bar);
+      }
+    }
+
+    async function bubbleSort() {
+      const n = bars.length;
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+          bars[j].element.style.backgroundColor = 'orange';
+          bars[j + 1].element.style.backgroundColor = 'orange';
+
+          await new Promise(res => setTimeout(res, 80));
+
+          if (bars[j].value > bars[j + 1].value) {
+            [bars[j], bars[j + 1]] = [bars[j + 1], bars[j]];
+            container.innerHTML = '';
+            bars.forEach(bar => container.appendChild(bar.element));
+          }
+
+          bars[j].element.style.backgroundColor = '#3498db';
+          bars[j + 1].element.style.backgroundColor = '#3498db';
+        }
+        bars[n - i - 1].element.style.backgroundColor = 'green';
+      }
+      bars[0].element.style.backgroundColor = 'green';
+    }
+
+    // Chart.js for Time Complexity Visualization
+    const ctx = document.getElementById('complexityChart').getContext('2d');
+    const nValues = [10, 20, 30, 40, 50, 60, 70];
+    const testOps = nValues.map(n => n * n + Math.random() * 50);
+
+    new Chart(ctx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Test Points',
+            data: nValues.map((x, i) => ({ x, y: testOps[i] })),
+            backgroundColor: '#3498db',
+            showLine: false,
+            pointRadius: 6
+          },
+          {
+            label: 'O(n²) Curve',
+            data: nValues.map(x => ({ x, y: x * x })),
+            borderColor: 'red',
+            borderDash: [4, 4],
+            fill: false,
+            pointRadius: 0,
+            type: 'line'
+          }
+        ]
+      },
+      options: {
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: 'Input Size (n)'
+            }
+          },
+          y: {
+            title: {
+              display: true,
+              text: 'Operations'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+
+    generateBars(); // Initial bar generation
+  </script>
+</body>
+</html>
+
+
+
+

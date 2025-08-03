@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Sort Visualization</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      background-color: #8e44ad;
+      color: white;
+      padding: 20px 0;
+      margin: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .bar-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 300px;
+      margin: 30px auto 10px;
+      width: 90%;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    .bar {
+      width: 20px;
+      margin: 0 2px;
+      background-color: #8e44ad;
+      transition: all 0.3s ease;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .buttons {
+      margin: 20px;
+    }
+
+    .buttons input {
+      padding: 8px 12px;
+      width: 80px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #8e44ad;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #6c3483;
+    }
+
+    canvas {
+      max-width: 90%;
+      margin: 40px auto 0;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    .complexity {
+      background-color: white;
+      margin: 40px auto;
+      padding: 20px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    .complexity h2 {
+      color: #333;
+      border-bottom: 2px solid #8e44ad;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .complexity p {
+      font-size: 16px;
+      margin: 8px 0;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Quick Sort Visualization</h1>
+
+  <div class="bar-container" id="barContainer"></div>
+
+  <div class="buttons">
+    <input type="number" id="arraySizeInput" placeholder="Size" min="5" max="100">
+    <button onclick="generateBars()">Generate Bars</button>
+    <button onclick="quickSortWrapper()">Start Quick Sort</button>
+  </div>
+
+  <canvas id="complexityChart" height="300"></canvas>
+
+  <div class="complexity">
+    <h2>Time and Space Complexity</h2>
+    <p><strong>Worst Case Time Complexity:</strong> O(n²)</p>
+    <p><strong>Average Case Time Complexity:</strong> O(n log n)</p>
+    <p><strong>Best Case Time Complexity:</strong> O(n log n)</p>
+    <p><strong>Space Complexity:</strong> O(log n)</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const container = document.getElementById('barContainer');
+    let bars = [];
+
+    function generateBars() {
+      const sizeInput = document.getElementById('arraySizeInput');
+      let barCount = parseInt(sizeInput.value);
+
+      if (isNaN(barCount) || barCount < 5 || barCount > 100) {
+        alert("Please enter a valid array size between 5 and 100.");
+        return;
+      }
+
+      container.innerHTML = '';
+      bars = [];
+
+      for (let i = 0; i < barCount; i++) {
+        const value = Math.floor(Math.random() * 100) + 10;
+        const bar = document.createElement('div');
+        bar.classList.add('bar');
+        bar.style.height = `${value * 2}px`;
+        bars.push({ value, element: bar });
+        container.appendChild(bar);
+      }
+    }
+
+    async function quickSortWrapper() {
+      await quickSort(bars, 0, bars.length - 1);
+      bars.forEach(bar => bar.element.style.backgroundColor = 'green');
+    }
+
+    async function quickSort(arr, low, high) {
+      if (low < high) {
+        const pi = await partition(arr, low, high);
+        await quickSort(arr, low, pi - 1);
+        await quickSort(arr, pi + 1, high);
+      }
+    }
+
+    async function partition(arr, low, high) {
+      let pivot = arr[high].value;
+      arr[high].element.style.backgroundColor = 'red';
+      let i = low - 1;
+
+      for (let j = low; j < high; j++) {
+        arr[j].element.style.backgroundColor = 'orange';
+        await new Promise(res => setTimeout(res, 100));
+
+        if (arr[j].value < pivot) {
+          i++;
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          updateBars();
+        }
+        arr[j].element.style.backgroundColor = '#8e44ad';
+      }
+
+      [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+      updateBars();
+      arr[high].element.style.backgroundColor = '#8e44ad';
+      return i + 1;
+    }
+
+    function updateBars() {
+      container.innerHTML = '';
+      bars.forEach(bar => container.appendChild(bar.element));
+    }
+
+    // Chart: Time Complexity
+    const ctx = document.getElementById('complexityChart').getContext('2d');
+    const nValues = [10, 20, 30, 40, 50, 60, 70];
+    const testOps = nValues.map(n => n * Math.log2(n) + Math.random() * 20); // Simulated
+
+    new Chart(ctx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Test Points',
+            data: nValues.map((x, i) => ({ x, y: testOps[i] })),
+            backgroundColor: '#8e44ad',
+            showLine: false,
+            pointRadius: 6
+          },
+          {
+            label: 'O(n log n) Curve',
+            data: nValues.map(x => ({ x, y: x * Math.log2(x) })),
+            borderColor: 'red',
+            borderDash: [5, 5],
+            fill: false,
+            pointRadius: 0,
+            type: 'line'
+          }
+        ]
+      },
+      options: {
+        scales: {
+          x: {
+            title: { display: true, text: 'Input Size (n)' }
+          },
+          y: {
+            title: { display: true, text: 'Operations' }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+

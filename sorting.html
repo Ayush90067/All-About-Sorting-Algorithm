@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Algorithms</title>
+    <style>
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #ffe5ec;
+    color: #2c3e50;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  h1 {
+    font-size: 42px;
+    color: #2b5876;
+    margin-bottom: 25px;
+    text-align: center;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+    position: relative;
+  }
+
+  h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #2b5876;
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-size: 28px;
+    margin-top: 35px;
+    color: #1f3a93;
+    padding-left: 15px;
+    border-left: 6px solid #3498db;
+    background: linear-gradient(to right, #ecf0f1, #ffffff);
+    padding: 8px 15px;
+    border-radius: 8px;
+  }
+
+  h3 {
+    font-size: 20px;
+    color: #34495e;
+    margin-top: 18px;
+  }
+
+  p, li {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  ul {
+    padding-left: 25px;
+  }
+
+  ul li {
+    margin-bottom: 6px;
+  }
+
+  pre {
+    background: #f4f4f4;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    border-left: 5px solid #00b894;
+    font-size: 15px;
+    margin: 18px 0;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    transition: background 0.3s ease;
+  }
+
+  pre:hover {
+    background: #d8dcdc;
+  }
+
+  code {
+    font-family: 'Courier New', monospace;
+  }
+
+  .note {
+    background-color: #fff7e6;
+    border-left: 6px solid #f39c12;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+
+  img:hover {
+    transform: scale(1.03);
+  }
+
+  hr {
+    margin: 40px 0;
+    border: none;
+    border-top: 2px dashed #dcdcdc;
+  }
+
+  @media screen and (max-width: 768px) {
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    h2 {
+      font-size: 10px;
+    }
+
+    pre {
+      font-size: 10px;
+    }
+
+    .note {
+      font-size: 14px;
+    }
+  }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Sorting Algorithms</h1>
+
+        <div>
+            <h2>What is Sorting?</h2>
+            <p>Sorting is the process of arranging data in a particular format or order. The most common orders are numerical (ascending/descending) and alphabetical.</p>
+            <div class="note">
+                Example: Sorting the array [4, 1, 3, 2] in ascending order gives [1, 2, 3, 4]
+            </div>
+        </div>
+
+        <div>
+            <h2>Purpose of Sorting:</h2>
+            <ul>
+                <li>To make searching faster (e.g., binary search only works on sorted data).</li>
+                <li>To improve the performance of other algorithms (like in graphs or string manipulation).</li>
+                <li>To organize data clearly for human readability or reports.</li>
+                <li>Required in real-time applications such as:
+                    <ul>
+                        <li>E-commerce product price filters</li>
+                        <li>Leaderboards in games</li>
+                        <li>Database indexing</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <h2>Types of Sorting Algorithms</h2>
+            <ul>
+                <li>Bubble Sort</li>
+                <li>Selection Sort</li>
+                <li>Insertion Sort</li>
+                <li>Merge Sort</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <div>
+            <h2>1. Bubble Sort</h2>
+            <p>This algorithm compares adjacent elements and swaps them if they are in the wrong order. It repeats the process until the array is sorted.</p>
+            <div class="note">Time Complexity: O(n²)</div>
+            <h3>Code (Java):</h3>
+            <pre><h3>
+public class BubbleSort {
+    public static void bubbleSort(int[] arr) {
+        int n = arr.length;
+        boolean swapped;
+
+        for (int i = 0; i < n - 1; i++) {
+            swapped = false;
+
+            for (int j = 0; j < n - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped)
+                break;
+        }
+    }
+}
+           </h2> </pre>
+            <h3>Visualization:</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Bubble-sort-example-300px.gif" alt="Bubble Sort Visualization">
+        </div>
+
+        <hr>
+
+        <div>
+            <h2>2. Selection Sort</h2>
+            <p>Selection Sort repeatedly finds the minimum element from the unsorted part and moves it to the sorted part.</p>
+            <div class="note">Time Complexity: O(n²)</div>
+            <h3>Code (Java):</h3>
+            <pre><h3>
+public static void selectionSort(int[] arr) {
+    int n = arr.length;
+
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        int temp = arr[minIndex];
+        arr[minIndex] = arr[i];
+        arr[i] = temp;
+    }
+}
+           </h2> </pre>
+        </div>
+
+        <hr>
+
+        <div>
+            <h2>3. Insertion Sort</h2>
+            <p>Insertion sort is a simple sorting algorithm that works by iteratively inserting each element of an unsorted list into its correct position in a sorted portion of the list. It is like sorting playing cards in your hands. You split the cards into two groups: the sorted cards and the unsorted cards. Then, you pick a card from the unsorted group and put it in the right place in the sorted group.</p>
+            <div class="note">Time Complexity: O(n²)</div>
+            <h3>Code (Java):</h3>
+            <pre><h3>
+public static void insertionSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+           </h3> </pre>
+        </div>
+
+        <hr>
+
+        <div>
+            <h2>4. Merge Sort</h2>
+            <p>Merge Sort is a divide-and-conquer algorithm. It divides the array into halves, sorts them recursively, and then merges the sorted halves.</p>
+            <div class="note">Time Complexity: O(n log n)</div>
+            <h3>Code (Java):</h3>
+            <pre><h3>
+public static void merge(int[] arr, int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+    int[] L = new int[n1];
+    int[] R = new int[n2];
+
+    for (int i = 0; i < n1; ++i)
+        L[i] = arr[left + i];
+    for (int j = 0; j < n2; ++j)
+        R[j] = arr[mid + 1 + j];
+    int i = 0, j = 0, k = left;
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+    while (i < n1) {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+    while (j < n2) {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+
+public static void mergeSort(int[] arr, int left, int right) {
+    if (left < right) {
+        int mid = (left + right) / 2;
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+}
+           </h3> </pre>
+            <p>This is one of the most efficient sorting algorithms for large datasets.</p>
+        </div>
+
+        <hr>
+        
+        <div>
+            <h2>5. Quick Sort</h2>
+            <p>Quick Sort is a divide-and-conquer algorithm. It picks an element as a pivot and partitions the array around the pivot such that elements smaller than the pivot go to the left and greater go to the right.</p>
+            <div class="note">Time Complexity: O(n log n)</div>
+            <h3>Code (Java):</h3>
+            <pre><h3>
+public static void quickSort(int[] arr, int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+public static int partition(int[] arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j < high; j++) {
+        if (arr[j] < pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+
+    return i + 1;
+}
+            </h3></pre>
+
+        
+        <h2>Conclusion</h2>
+<div class="note">
+    <p><strong>Sorting</strong> is not just a textbook topic — it's a fundamental operation that lies at the core of many real-world applications, from database optimization and data analysis to UI rendering and AI pipelines.</p>
+
+    <p>This project explored and visualized key sorting algorithms including <strong>Bubble Sort, Selection Sort, Insertion Sort, Merge Sort,</strong> and <strong>Quick Sort</strong>, each with distinct time and space complexities, trade-offs, and use cases.</p>
+
+    <p>By implementing and analyzing these algorithms, we gain:</p>
+    <ul>
+        <li>A deeper understanding of algorithmic logic and flow control</li>
+        <li>Insight into performance bottlenecks and optimization strategies</li>
+        <li>Practical coding experience using iterative and recursive paradigms</li>
+        <li>The ability to choose the right algorithm based on the data size, input type, and time constraints</li>
+    </ul>
+
+    <p>Moreover, combining code with <strong>visual learning</strong> greatly enhances comprehension, making this project a valuable educational and demonstrative tool for learners and developers alike.</p>
+
+    <p><strong>In conclusion:</strong> Mastering sorting algorithms is not only crucial for coding interviews but also for building efficient, scalable software in real-world applications.</p>
+</div>
+
+    </div>
+</body>
+</html>
+
+
